@@ -1,0 +1,36 @@
+<div class="quiz mode-{{ include.mode | default: 'find' }}" id="quiz" data-mode="{{ include.mode | default: 'find' }}">
+  <div class="q-tabs" role="tablist" aria-label="Game mode">
+    <button type="button" role="tab" data-mode="find">Find the state</button>
+    <button type="button" role="tab" data-mode="type">Name all 50</button>
+    <button type="button" role="tab" data-mode="capitals">State capitals</button>
+    <button type="button" role="tab" data-mode="shapes">State shapes</button>
+    <button type="button" role="tab" data-mode="learn">Learn the map</button>
+  </div>
+  <div class="q-stage" id="qStage">
+    <div class="q-map" id="qMap">{% include map.svg %}</div>
+    <div class="q-zoom" id="qZoom"><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">&minus;</button></div>
+    <div class="q-shape" id="qShape" hidden></div>
+  </div>
+  <div class="q-inset" id="qInset"><span>Northeast, enlarged</span></div>
+  <div class="q-side">
+    <div class="q-prompt">
+      <div class="sign" id="qSign" aria-live="polite"><small>Find all 50 states</small><strong>Loading&hellip;</strong></div>
+      <div id="qTypeBox" hidden><label for="qInput">Type a state name</label><input type="text" id="qInput" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false"></div>
+      <div class="q-nums" id="qNums"><div><span id="qDoneT">Done</span><strong id="qDone">0/50</strong></div><div><span>First try</span><strong id="qAcc">&ndash;</strong></div><div><span>Time</span><strong id="qTime">0:00</strong></div></div>
+      <div class="q-bar" id="qBar" aria-hidden="true"></div>
+    </div>
+    <div class="q-rest">
+      <div class="card" id="qCard" hidden></div>
+      <div class="row" id="qActs"><button type="button" class="qb" id="qHint">Hint</button><button type="button" class="qb" id="qSkip">Skip</button></div>
+      <div><label for="qRegion">States to play</label><select id="qRegion"><option value="all">All 50 states</option><option value="Northeast">Northeast (9)</option><option value="Midwest">Midwest (12)</option><option value="South">South (16)</option><option value="West">West (13)</option></select></div>
+      <div class="q-tools">
+        <button type="button" class="qb" id="qNew" aria-label="Start again" title="Start again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.300 6M20 4v7h-7"/></svg></button>
+        <button type="button" class="qb" id="qBorders" aria-pressed="true" aria-label="State borders" title="Show or hide state borders"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM10 5v6l4 3v5M10 11H3"/></svg></button>
+        <button type="button" class="qb" id="qSound" aria-pressed="true" aria-label="Sound" title="Sound on or off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM17 9a4 4 0 0 1 0 6"/></svg></button>
+        <button type="button" class="qb" id="qFull" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
+      </div>
+      <ul class="q-key" id="qKey"><li><i style="background:#2fa56d"></i>1st try</li><li><i style="background:#f6bd35"></i>2nd</li><li><i style="background:#ef8239"></i>3rd</li><li><i style="background:#d9433f"></i>Missed</li></ul>
+    </div>
+  </div>
+  <noscript><p style="padding:1rem">The quiz needs JavaScript. You can still use our <a href="/list-of-50-states/" style="color:#fff">list of all 50 states</a>.</p></noscript>
+</div>

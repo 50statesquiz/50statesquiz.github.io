@@ -1,0 +1,32 @@
+# ---------- Website settings ----------
+title: "50 States Quiz"
+description: "A free 50 states quiz with a US map, state capitals, state shapes and printable maps."
+url: "https://50statesquiz.github.io"
+baseurl: ""
+
+# Write your email between the quotes to show it on the Contact and Privacy pages.
+contact_email: ""
+
+# ---------- Leave everything below as it is ----------
+github_repo: "https://github.com/50statesquiz/50statesquiz.github.io"
+lang: en
+timezone: Asia/Karachi
+future: true
+permalink: /blog/:title/
+markdown: kramdown
+plugins:
+  - jekyll-sitemap
+  - jekyll-feed
+collections:
+  new_pages:
+    output: true
+    permalink: /:name/
+defaults:
+  - scope: { path: "", type: "new_pages" }
+    values: { layout: "page" }
+  - scope: { path: "", type: "posts" }
+    values: { layout: "post" }
+  - scope: { path: "", type: "pages" }
+    values: { layout: "page" }
+exclude:
+  - README.md

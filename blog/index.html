@@ -1,0 +1,12 @@
+---
+layout: default
+title: "Articles About the 50 States"
+seo_title: "US Geography Articles and Study Tips | 50 States Quiz"
+description: "Short guides to the map of the United States: how to memorize the states, which ones look alike, who borders whom, and why there are 50."
+---
+
+<main id="main" class="wide">
+  <header class="page-head"><h1>Articles About the 50 States</h1><p class="lead">Short guides that make the map easier to learn.</p></header>
+  <div class="post-list">{% for post in site.posts %}{% include post-card.html %}{% endfor %}</div>
+  {% if site.posts.size == 0 %}<p>No articles yet.</p>{% endif %}
+</main>
